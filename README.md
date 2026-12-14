@@ -6,7 +6,7 @@ Discern helps your agent find the implementation behind a feature, follow calls 
 
 [See an example](#follow-an-android-binder-call) · [Performance](#performance-on-android) · [Quick start](#quick-start) · [Evaluation and licensing](#evaluation-and-licensing)
 
-> **[Download the Linux x86-64 preview](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.3)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
+> **[Download the Linux x86-64 preview](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.3)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
 
 ## Follow an Android Binder call
 
@@ -113,6 +113,10 @@ The trial is free and ends automatically. There is no automatic billing. Reinsta
 
 Share the release link with colleagues so they can activate their own copies. Redistribution and reverse engineering are restricted as described in the agreement, subject to applicable law. Third-party components retain their own licenses. Results can be incomplete. Review citations and edits before relying on them.
 
-For general questions and licensing inquiries, [open an issue](https://github.com/vihaan-llc/discern/issues). Issues are public. Keep code, credentials, sensitive logs and project names private.
+## Contact and commercial licensing
+
+To discuss an enterprise evaluation, deployment across your engineering teams or continued access after your trial, email **[sales@discern-mcp.com](mailto:sales@discern-mcp.com)**.
+
+For general technical questions and bug reports, [open a GitHub issue](https://github.com/vihaan-llc/discern/issues). Issues are public. Keep code, credentials, sensitive logs and project names private.
 
 © 2026 Vihaan LLC. All rights reserved.
