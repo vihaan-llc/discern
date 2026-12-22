@@ -6,7 +6,7 @@ Discern helps your agent find the implementation behind a feature, follow calls 
 
 [See an example](#follow-an-android-binder-call) · [Performance](#performance-on-android) · [Quick start](#quick-start) · [Evaluation and licensing](#evaluation-and-licensing)
 
-> **[Download the Linux x86-64 preview](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.7)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
+> **[Download the Linux x86-64 preview](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.8)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
 
 ## Follow an Android Binder call
 
@@ -52,40 +52,42 @@ With that index open, the median round trip for a symbol search was **5.33 ms** 
 
 ## Quick start
 
-**Upgrading from preview.6?** Keep your existing index, keys and license. Point your MCP client at the new executable and restart it. Your original trial expiry stays the same.
+**Upgrading from preview.7?** Keep your existing index, keys and license. No reindex is required. Your trial keeps its original expiry. If an MCP client is connected, stop the old service with `discern service stop` from the project directory, point the client at the new executable and reconnect.
 
-If you set `[serve] log_file` or `DISCERN_LOG_FILE`, use a new log path in a private directory. Discern creates logs with permissions `0600`. Existing logs must be regular files owned by your account with no group or other permissions, no extra hard links and no symlink at the filename.
+- Remove `--backend`, `--fjall-*` and `--semantic-ann-vector-storage` from scripts. Standard storage settings in older configuration files still work.
+- Discern now treats every file named `discern.toml` as project input, even with `--config`. Keep the root and index inside the project. For custom key or index locations, review the settings and pass a differently named file outside the checkout with `--config`. Keep the original key for existing indexes.
+- For logging, set `DISCERN_LOG_FILE` in your environment or use a trusted external configuration. Discern ignores log and model path overrides in project files.
 
 ### 1. Download and verify
 
-Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.7) includes local search models and the executable in a single [190 MiB archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.7/discern-v0.1.0-preview.7-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
+Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.8) includes local search models and the executable in a single [190 MiB archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.8/discern-v0.1.0-preview.8-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
 
 Run these commands in a new directory with Bash, curl and OpenSSL. The trial clock starts only when you accept the terms. For an isolated network, transfer the verified files through your approved IT process.
 
 ```bash
 (
   set -euo pipefail
-  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.7
-  for file in discern-v0.1.0-preview.7-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.7-public.pem; do
+  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.8
+  for file in discern-v0.1.0-preview.8-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.8-public.pem; do
     curl -fL --retry 2 "$url/$file" -o "$file"
   done
-  key=discern-v0.1.0-preview.7-public.pem
+  key=discern-v0.1.0-preview.8-public.pem
   fingerprint=$(openssl pkey -pubin -in "$key" -outform DER | sha256sum | cut -d' ' -f1)
-  test "$fingerprint" = "55f3b479db01a883eee4ab927ca66c507dd9b93e548838a625ceb8589c614d1e"
+  test "$fingerprint" = "578d59a204728dd06347b58f77e360885d5afd18799ba8de580325bccd56a4aa"
   openssl dgst -sha256 -verify "$key" -signature SHA256SUMS.sig SHA256SUMS
   sha256sum --check SHA256SUMS
-  tar -xzf discern-v0.1.0-preview.7-linux-x64.tar.gz
+  tar -xzf discern-v0.1.0-preview.8-linux-x64.tar.gz
 )
 ```
 
-Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.7-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
+Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.8-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
 
 ### 2. Activate offline
 
 Use your regular Linux account. The following commands add the extracted directory to this terminal's PATH. Keep it in a permanent location if you will connect an editor.
 
 ```sh
-export PATH="$PWD/discern-v0.1.0-preview.7-linux-x64:$PATH"
+export PATH="$PWD/discern-v0.1.0-preview.8-linux-x64:$PATH"
 discern trial activate
 ```
 
@@ -100,7 +102,7 @@ discern init --index
 discern tool index_status
 ```
 
-The first command creates the project configuration, stores the index key outside the checkout and builds the encrypted index. To connect your coding agent, choose the command for your client.
+The first command creates a minimal `discern.toml`, stores a separate key for this checkout in your user configuration directory, and builds the code graph and semantic index in `.discernx`. Use `discern init` without `--index` to set up the project and build later with `discern index`. To connect your coding agent, choose the command for your client.
 
 | Client | Command | Result |
 |---|---|---|
