@@ -6,7 +6,7 @@ Discern helps your agent find the implementation behind a feature, follow calls 
 
 [See an example](#follow-an-android-binder-call) · [Performance](#performance-on-android) · [Quick start](#quick-start) · [Evaluation and licensing](#evaluation-and-licensing)
 
-> **[Download the Linux x86-64 preview](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.6)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
+> **[Download the Linux x86-64 preview](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.7)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
 
 ## Follow an Android Binder call
 
@@ -52,38 +52,40 @@ With that index open, the median round trip for a symbol search was **5.33 ms** 
 
 ## Quick start
 
-**Upgrading from preview.5?** Keep your existing index, keys and license. Point your MCP client at the new executable and restart it. Your original trial expiry stays the same.
+**Upgrading from preview.6?** Keep your existing index, keys and license. Point your MCP client at the new executable and restart it. Your original trial expiry stays the same.
+
+If you set `[serve] log_file` or `DISCERN_LOG_FILE`, use a new log path in a private directory. Discern creates logs with permissions `0600`. Existing logs must be regular files owned by your account with no group or other permissions, no extra hard links and no symlink at the filename.
 
 ### 1. Download and verify
 
-Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.6) includes local search models and the executable in a single [190 MiB archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.6/discern-v0.1.0-preview.6-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
+Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.7) includes local search models and the executable in a single [190 MiB archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.7/discern-v0.1.0-preview.7-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
 
 Run these commands in a new directory with Bash, curl and OpenSSL. The trial clock starts only when you accept the terms. For an isolated network, transfer the verified files through your approved IT process.
 
 ```bash
 (
   set -euo pipefail
-  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.6
-  for file in discern-v0.1.0-preview.6-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.6-public.pem; do
+  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.7
+  for file in discern-v0.1.0-preview.7-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.7-public.pem; do
     curl -fL --retry 2 "$url/$file" -o "$file"
   done
-  key=discern-v0.1.0-preview.6-public.pem
+  key=discern-v0.1.0-preview.7-public.pem
   fingerprint=$(openssl pkey -pubin -in "$key" -outform DER | sha256sum | cut -d' ' -f1)
-  test "$fingerprint" = "d67355af00c56682efdf30933b7ba14797b3b8b44451e2bbfb278fec8054dd84"
+  test "$fingerprint" = "55f3b479db01a883eee4ab927ca66c507dd9b93e548838a625ceb8589c614d1e"
   openssl dgst -sha256 -verify "$key" -signature SHA256SUMS.sig SHA256SUMS
   sha256sum --check SHA256SUMS
-  tar -xzf discern-v0.1.0-preview.6-linux-x64.tar.gz
+  tar -xzf discern-v0.1.0-preview.7-linux-x64.tar.gz
 )
 ```
 
-Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.6-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
+Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.7-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
 
 ### 2. Activate offline
 
 Use your regular Linux account. The following commands add the extracted directory to this terminal's PATH. Keep it in a permanent location if you will connect an editor.
 
 ```sh
-export PATH="$PWD/discern-v0.1.0-preview.6-linux-x64:$PATH"
+export PATH="$PWD/discern-v0.1.0-preview.7-linux-x64:$PATH"
 discern trial activate
 ```
 
