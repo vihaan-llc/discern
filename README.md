@@ -6,7 +6,7 @@ Discern helps your agent find the implementation behind a feature, follow calls 
 
 [See an example](#follow-an-android-binder-call) · [Performance](#performance-on-android) · [Quick start](#quick-start) · [Evaluation and licensing](#evaluation-and-licensing)
 
-> **[Download the Linux x86-64 preview](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.3)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
+> **[Download the Linux x86-64 preview](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.4)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
 
 ## Follow an Android Binder call
 
@@ -44,38 +44,38 @@ With that index open, the median round trip for a symbol search was **3.47 ms** 
 
 ### 1. Download and verify
 
-Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.3) includes local search models and the executable in a single [190 MiB archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.3/discern-v0.1.0-preview.3-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
+Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.4) includes local search models and the executable in a single [190 MiB archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.4/discern-v0.1.0-preview.4-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
 
 Run these commands in a new directory with Bash, curl and OpenSSL. The trial clock starts only when you accept the terms. For an isolated network, transfer the verified files through your approved IT process.
 
 ```bash
 (
   set -euo pipefail
-  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.3
-  for file in discern-v0.1.0-preview.3-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.3-public.pem; do
+  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.4
+  for file in discern-v0.1.0-preview.4-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.4-public.pem; do
     curl -fL --retry 2 "$url/$file" -o "$file"
   done
-  key=discern-v0.1.0-preview.3-public.pem
+  key=discern-v0.1.0-preview.4-public.pem
   fingerprint=$(openssl pkey -pubin -in "$key" -outform DER | sha256sum | cut -d' ' -f1)
-  test "$fingerprint" = "379a734b5a2780a94695de16c36656abf5a8e751901f15d77dc7b2e5426a65ec"
+  test "$fingerprint" = "33307ffc2c1bef30b7346543bf63114a260dc72844d15f05bfa6b5fd4f734602"
   openssl dgst -sha256 -verify "$key" -signature SHA256SUMS.sig SHA256SUMS
   sha256sum --check SHA256SUMS
-  tar -xzf discern-v0.1.0-preview.3-linux-x64.tar.gz
+  tar -xzf discern-v0.1.0-preview.4-linux-x64.tar.gz
 )
 ```
 
-Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.3-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
+Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.4-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
 
 ### 2. Activate offline
 
 Use your regular Linux account. The following commands add the extracted directory to this terminal's PATH. Keep it in a permanent location if you will connect an editor.
 
 ```sh
-export PATH="$PWD/discern-v0.1.0-preview.3-linux-x64:$PATH"
+export PATH="$PWD/discern-v0.1.0-preview.4-linux-x64:$PATH"
 discern trial activate
 ```
 
-Review the [agreement](EULA.md). If you agree, type `I ACCEPT` and press Enter. Any other answer cancels. The confirmation shows your expiry in UTC. To check it again, run `discern trial status`. Activation is required before all other commands, including help.
+Review the [agreement](EULA.md). If you agree, type `I ACCEPT` and press Enter. Any other answer cancels. The confirmation shows your expiry in UTC. To check it again, run `discern trial status`. Normal commands, including help, require an active trial or a valid license. If you already have a license, skip trial activation and follow the [offline license instructions](#offline-licenses).
 
 ### 3. Index a project
 
@@ -109,9 +109,19 @@ Your agent can receive source excerpts from Discern. Check where your MCP client
 
 Discern is proprietary software from [Vihaan LLC](https://github.com/vihaan-llc), San Diego, California. **The [public evaluation agreement](EULA.md) governs use.** One user may evaluate the software on one Linux account on one machine for 168 consecutive hours, across multiple projects. Internal benchmarking and commercial due diligence are welcome. For company use, make sure you have authority to accept the terms.
 
-The trial is free and ends automatically. There is no automatic billing. Reinstalling does not extend the evaluation. At expiry, new commands and MCP requests stop. Your projects, indexes and keys remain on your machine. Production use requires a separate license.
+The trial is free and ends automatically. There is no automatic billing. Reinstalling does not extend the evaluation. At expiry, new searches and MCP requests stop. Your projects, indexes and keys remain on your machine. Production use requires a separate license.
 
 Share the release link with colleagues so they can activate their own copies. Redistribution and reverse engineering are restricted as described in the agreement, subject to applicable law. Third-party components retain their own licenses. Results can be incomplete. Review citations and edits before relying on them.
+
+### Offline licenses
+
+If Vihaan LLC has arranged a separate evaluation or commercial license for you, use your regular Linux account on the machine where you will run Discern. You can request or install a license even after a trial expires.
+
+1. Run `discern license request --output installation.request`.
+2. Send the request to [sales@discern-mcp.com](mailto:sales@discern-mcp.com) through your approved transfer process. It contains an installation identifier and format version. Keep it out of public issues.
+3. Transfer the signed file back to that machine, run `discern license install customer.license` and check `discern license status`.
+
+Discern verifies the license offline. You can keep your existing project indexes and keys. To renew, install the replacement file using the same command.
 
 ## Contact and commercial licensing
 
