@@ -6,7 +6,7 @@ Discern helps your agent find the implementation behind a feature, follow calls 
 
 [See an example](#follow-an-android-binder-call) · [Performance](#performance-on-android) · [Quick start](#quick-start) · [Evaluation and licensing](#evaluation-and-licensing)
 
-> **[Download the Linux x86-64 preview](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.4)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
+> **[Download the Linux x86-64 preview](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.5)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
 
 ## Follow an Android Binder call
 
@@ -36,42 +36,52 @@ Graph results can be incomplete. For an audit, use full text search within the i
 
 ## Performance on Android
 
-In an internal test on Linux x64 under WSL, Discern indexed **852,495 files and 20.3 million symbols** in an AOSP checkout. The full build, including semantic search, took **38 minutes 13 seconds**.
+**21.1 million symbols in 32 minutes on one laptop.** In our December 21 AOSP run, the Linux executable in this release indexed 953,628 files (10.20 GB of selected source) without compiling Android. It mapped 24,115,588 relationships and generated 8,388,608 semantic entries, reaching the configured limit.
 
-With that index open, the median round trip for a symbol search was **3.47 ms** over a persistent MCP connection. We ran ten measured searches per name after warm-up for `ActivityThread`, `startProcessLocked`, `handleBindApplication`, `IApplicationThread` and `ZygoteConnection`. This measurement excludes startup, natural-language search and model response time. Results vary by hardware and repository.
+| Full AOSP build | Measurement |
+|---|---:|
+| Code graph | 15m 17s |
+| Semantic index | 16m 45s |
+| Total elapsed time | **32m 02s** |
+| Maximum resident memory | 6.67 GiB |
+| Fresh encrypted index | 25.61 GB |
+
+We used a Ryzen AI 7 350 laptop with 12 logical CPUs and 11.7 GiB of RAM available to Linux under WSL. GNU time measured the fresh build with models already on disk. The job also used swap and temporary disk space. The graph covers supported files after ignore rules and a 2 MiB per-file limit. Results vary by hardware and checkout.
+
+With that index open, the median round trip for a symbol search was **5.33 ms** over a persistent MCP connection. We ran ten measured searches per name after warm-up for `ActivityThread`, `startProcessLocked`, `handleBindApplication`, `IApplicationThread` and `ZygoteConnection`. This measurement excludes startup, natural-language search and model response time.
 
 ## Quick start
 
 ### 1. Download and verify
 
-Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.4) includes local search models and the executable in a single [190 MiB archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.4/discern-v0.1.0-preview.4-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
+Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.5) includes local search models and the executable in a single [190 MiB archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.5/discern-v0.1.0-preview.5-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
 
 Run these commands in a new directory with Bash, curl and OpenSSL. The trial clock starts only when you accept the terms. For an isolated network, transfer the verified files through your approved IT process.
 
 ```bash
 (
   set -euo pipefail
-  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.4
-  for file in discern-v0.1.0-preview.4-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.4-public.pem; do
+  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.5
+  for file in discern-v0.1.0-preview.5-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.5-public.pem; do
     curl -fL --retry 2 "$url/$file" -o "$file"
   done
-  key=discern-v0.1.0-preview.4-public.pem
+  key=discern-v0.1.0-preview.5-public.pem
   fingerprint=$(openssl pkey -pubin -in "$key" -outform DER | sha256sum | cut -d' ' -f1)
-  test "$fingerprint" = "33307ffc2c1bef30b7346543bf63114a260dc72844d15f05bfa6b5fd4f734602"
+  test "$fingerprint" = "3f5748ce0bec7c5b59e6ef4bf3157e780d74563e7bd0de7fbc262d5885669abb"
   openssl dgst -sha256 -verify "$key" -signature SHA256SUMS.sig SHA256SUMS
   sha256sum --check SHA256SUMS
-  tar -xzf discern-v0.1.0-preview.4-linux-x64.tar.gz
+  tar -xzf discern-v0.1.0-preview.5-linux-x64.tar.gz
 )
 ```
 
-Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.4-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
+Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.5-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
 
 ### 2. Activate offline
 
 Use your regular Linux account. The following commands add the extracted directory to this terminal's PATH. Keep it in a permanent location if you will connect an editor.
 
 ```sh
-export PATH="$PWD/discern-v0.1.0-preview.4-linux-x64:$PATH"
+export PATH="$PWD/discern-v0.1.0-preview.5-linux-x64:$PATH"
 discern trial activate
 ```
 
