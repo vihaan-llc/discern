@@ -6,7 +6,7 @@ Discern helps your agent find the implementation behind a feature, follow calls 
 
 [See an example](#follow-an-android-binder-call) · [Performance](#performance-on-android) · [Quick start](#quick-start) · [VS Code companion](#vs-code-companion) · [Evaluation and licensing](#evaluation-and-licensing)
 
-> **[Download the Linux x86-64 preview](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.9)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
+> **[Download the Linux x86-64 preview](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.10)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
 
 ## Follow an Android Binder call
 
@@ -52,7 +52,7 @@ With that index open, the median round trip for a symbol search was **5.33 ms** 
 
 ## Quick start
 
-**Upgrading from preview.8?** Keep your existing index, keys and license. No reindex is required. Your trial keeps its original expiry. If an MCP client is connected, stop the old service with `discern service stop` from the project directory, point the client at the new executable and reconnect.
+**Upgrading from preview.8 or preview.9?** Keep your existing index, keys and license. No reindex is required. Your trial keeps its original expiry. If an MCP client is connected, stop the old service with `discern service stop` from the project directory, point the client at the new executable and reconnect.
 
 When upgrading from preview.7 or earlier, also check your configuration.
 
@@ -62,34 +62,34 @@ When upgrading from preview.7 or earlier, also check your configuration.
 
 ### 1. Download and verify
 
-Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.9) includes local search models and the executable in a single [Linux archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.9/discern-v0.1.0-preview.9-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
+Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.10) includes local search models and the executable in a single [Linux archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.10/discern-v0.1.0-preview.10-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
 
 Run these commands in a new directory with Bash, curl and OpenSSL. The trial clock starts only when you accept the terms. For an isolated network, transfer the verified files through your approved IT process.
 
 ```bash
 (
   set -euo pipefail
-  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.9
-  for file in discern-v0.1.0-preview.9-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.9-public.pem; do
+  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.10
+  for file in discern-v0.1.0-preview.10-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.10-public.pem; do
     curl -fL --retry 2 "$url/$file" -o "$file"
   done
-  key=discern-v0.1.0-preview.9-public.pem
+  key=discern-v0.1.0-preview.10-public.pem
   fingerprint=$(openssl pkey -pubin -in "$key" -outform DER | sha256sum | cut -d' ' -f1)
-  test "$fingerprint" = "dfc8db594bc2806cbaaf6313d8917dd5b49ef7a7e6179a7b04069c8463a9d113"
+  test "$fingerprint" = "ce2a8e8cbb505a332e6e7a59d0576b2dfcdbb396320a2280f6ed5b528a001541"
   openssl dgst -sha256 -verify "$key" -signature SHA256SUMS.sig SHA256SUMS
   sha256sum --check SHA256SUMS
-  tar -xzf discern-v0.1.0-preview.9-linux-x64.tar.gz
+  tar -xzf discern-v0.1.0-preview.10-linux-x64.tar.gz
 )
 ```
 
-Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.9-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
+Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.10-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
 
 ### 2. Activate offline
 
 Use your regular Linux account. The following commands add the extracted directory to this terminal's PATH. Keep it in a permanent location if you will connect an editor.
 
 ```sh
-export PATH="$PWD/discern-v0.1.0-preview.9-linux-x64:$PATH"
+export PATH="$PWD/discern-v0.1.0-preview.10-linux-x64:$PATH"
 discern trial activate
 ```
 
@@ -126,17 +126,17 @@ After [verifying the Linux download](#1-download-and-verify), run these commands
 ```bash
 (
   set -euo pipefail
-  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.9
-  package=discern-companion-0.2.2.vsix
+  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.10
+  package=discern-companion-0.2.3.vsix
   for file in "$package" "$package.sig"; do
     curl -fL --retry 2 "$url/$file" -o "$file"
   done
-  openssl dgst -sha256 -verify discern-v0.1.0-preview.9-public.pem \
+  openssl dgst -sha256 -verify discern-v0.1.0-preview.10-public.pem \
     -signature "$package.sig" "$package"
 )
 ```
 
-1. After `Verified OK`, run **Extensions: Install from VSIX…** in VS Code and choose `discern-companion-0.2.2.vsix`. For WSL, open the folder in a WSL window and enable the extension on the WSL side.
+1. After `Verified OK`, run **Extensions: Install from VSIX…** in VS Code and choose `discern-companion-0.2.3.vsix`. For WSL, open the folder in a WSL window and enable the extension on the WSL side.
 2. Open your trusted project. If needed, set `discern.executablePath` in User Settings to the absolute path of the Discern executable you verified.
 3. Select **Discern** in the Activity Bar and check **Status**. If your agent uses a custom configuration, use **Discern: Choose MCP Configuration** to select that same file. An existing index is ready to use. For a new project, choose **Initialize or Update Index**.
 
