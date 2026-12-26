@@ -6,7 +6,7 @@ Discern helps your agent find the implementation behind a feature, follow calls 
 
 [See an example](#follow-an-android-binder-call) · [Performance](#performance-on-android) · [Quick start](#quick-start) · [VS Code companion](#vs-code-companion) · [Evaluation and licensing](#evaluation-and-licensing)
 
-> **[Download the Linux x86-64 preview](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.12)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
+> **[Download the Linux x86-64 preview](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.13)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
 
 ## Follow an Android Binder call
 
@@ -27,6 +27,7 @@ The registration table tells you which C++ function Java enters. The next call d
 | Ask your agent | What Discern provides |
 |---|---|
 | “Where do we check camera permissions?” | Natural-language search across code and documentation with source excerpts. |
+| “Which C# methods call this native function?” | Follow P/Invoke imports across different names, then trace callers of the managed wrapper. Verify the platform when several implementations match. |
 | “Which overload does this service call?” | Definitions, signatures, caller chains and call-site locations. |
 | “What might break if we change this interface?” | References, type relationships, possible dispatch targets and dependent files. |
 | “How many manifests mention this permission?” | Matching line and file counts, with optional pages of source matches. |
@@ -52,7 +53,7 @@ With that index open, the median round trip for a symbol search was **5.33 ms** 
 
 ## Quick start
 
-**Upgrading to preview.12?** Keep your project keys, index and license. Disconnect your clients, run `discern service stop` in the project directory, then install the new executable. Your original trial expiry still applies. Existing indexes can use the improved lookups immediately. To discover new JNI bindings in unchanged files, run `discern index --full` before reconnecting. A regular refresh skips unchanged files.
+**Upgrading to preview.13?** Keep your project keys, index and license. Disconnect your clients, run `discern service stop` in the project directory, then install the new executable. Your original trial expiry still applies. Shorter semantic replies work with your existing index. To add C# P/Invoke links and reparse existing C# declarations, run `discern index --full` before reconnecting. A regular refresh skips unchanged files.
 
 When upgrading from preview.7 or earlier, also check your configuration.
 
@@ -62,34 +63,34 @@ When upgrading from preview.7 or earlier, also check your configuration.
 
 ### 1. Download and verify
 
-Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.12) includes local search models and the executable in a single [Linux archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.12/discern-v0.1.0-preview.12-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
+Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.13) includes local search models and the executable in a single [Linux archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.13/discern-v0.1.0-preview.13-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
 
 Run these commands in a new directory with Bash, curl and OpenSSL. The trial clock starts only when you accept the terms. For an isolated network, transfer the verified files through your approved IT process.
 
 ```bash
 (
   set -euo pipefail
-  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.12
-  for file in discern-v0.1.0-preview.12-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.12-public.pem; do
+  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.13
+  for file in discern-v0.1.0-preview.13-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.13-public.pem; do
     curl -fL --retry 2 "$url/$file" -o "$file"
   done
-  key=discern-v0.1.0-preview.12-public.pem
+  key=discern-v0.1.0-preview.13-public.pem
   fingerprint=$(openssl pkey -pubin -in "$key" -outform DER | sha256sum | cut -d' ' -f1)
-  test "$fingerprint" = "a0ebffa6824c656ccba71b98ae30449a1bbb56062cc24d5aa9d89974ada39d27"
+  test "$fingerprint" = "429a1b60c4c6c8d8e16e472bb5d0a7162d826d55c6a4391c54077e53a3877350"
   openssl dgst -sha256 -verify "$key" -signature SHA256SUMS.sig SHA256SUMS
   sha256sum --check SHA256SUMS
-  tar -xzf discern-v0.1.0-preview.12-linux-x64.tar.gz
+  tar -xzf discern-v0.1.0-preview.13-linux-x64.tar.gz
 )
 ```
 
-Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.12-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
+Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.13-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
 
 ### 2. Activate offline
 
 Use your regular Linux account. The following commands add the extracted directory to this terminal's PATH. Keep it in a permanent location if you will connect an editor.
 
 ```sh
-export PATH="$PWD/discern-v0.1.0-preview.12-linux-x64:$PATH"
+export PATH="$PWD/discern-v0.1.0-preview.13-linux-x64:$PATH"
 discern trial activate
 ```
 
@@ -126,12 +127,12 @@ After [verifying the Linux download](#1-download-and-verify), run these commands
 ```bash
 (
   set -euo pipefail
-  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.12
+  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.13
   package=discern-companion-0.2.3.vsix
   for file in "$package" "$package.sig"; do
     curl -fL --retry 2 "$url/$file" -o "$file"
   done
-  openssl dgst -sha256 -verify discern-v0.1.0-preview.12-public.pem \
+  openssl dgst -sha256 -verify discern-v0.1.0-preview.13-public.pem \
     -signature "$package.sig" "$package"
 )
 ```
