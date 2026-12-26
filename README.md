@@ -6,7 +6,7 @@ Discern helps your agent find the implementation behind a feature, follow calls 
 
 [See an example](#follow-an-android-binder-call) · [Performance](#performance-on-android) · [Quick start](#quick-start) · [VS Code companion](#vs-code-companion) · [Evaluation and licensing](#evaluation-and-licensing)
 
-> **[Download the Linux x86-64 preview](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.14)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
+> **[Latest verified release](https://github.com/vihaan-llc/discern/tree/latest) · [Linux x86-64 download](https://discern-mcp.com/latest/linux-x64)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
 
 ## Follow an Android Binder call
 
@@ -52,6 +52,10 @@ We used a Ryzen AI 7 350 laptop with 12 logical CPUs and 11.7 GiB of RAM availab
 With that index open, the median round trip for a symbol search was **5.33 ms** over a persistent MCP connection. We ran ten measured searches per name after warm-up for `ActivityThread`, `startProcessLocked`, `handleBindApplication`, `IApplicationThread` and `ZygoteConnection`. This measurement excludes startup, natural-language search and model response time.
 
 ## Quick start
+
+[Latest release notes](https://discern-mcp.com/latest) · [Latest Linux and VS Code downloads with signatures](https://github.com/vihaan-llc/discern/tree/latest) · [All releases](https://github.com/vihaan-llc/discern/releases)
+
+Use the [online installer](https://discern-mcp.com/#setup) for the latest verified preview. The commands below are pinned to the version shown so the archive, signature and verification key stay together.
 
 **Upgrading to preview.14?** Keep your project keys, index and license. Disconnect clients and run `discern service stop` in the project directory before replacing the executable. For Python, Go and JavaScript projects, run `discern index --full` to reparse unchanged files. Reconnect your clients and resolve saved Go method IDs again with `search_code` because method names now include the receiver. Your original trial expiry still applies.
 
