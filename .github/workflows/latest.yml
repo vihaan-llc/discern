@@ -1,0 +1,23 @@
+name: Latest verified release
+on:
+  release:
+    types: [published, edited, deleted, unpublished]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: latest-channel
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify release metadata and update latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/update-latest.mjs
