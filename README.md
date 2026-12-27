@@ -69,7 +69,7 @@ With that index open, the median round trip for a symbol search was **5.33 ms** 
 
 Use the [online installer](https://discern-mcp.com/#setup) for the latest verified preview. The commands below are pinned to the version shown so the archive, signature and verification key stay together.
 
-**Upgrading to preview.15?** Keep your project keys, index and license. Disconnect clients and run `discern service stop` from the project directory before replacing the executable. Run `discern index --full` once per project to pick up new symbols and call relationships in unchanged files. Reconnect your clients and use `search_code` to look up any saved IDs that have changed. Your original trial expiry still applies.
+**Upgrading to preview.16?** Keep your project keys, index and license. Disconnect clients and run `discern service stop` from the project directory before replacing the executable. Run `discern index --full` once per project to pick up new symbols and call relationships in unchanged files. Reconnect your clients and use `search_code` to look up any saved IDs that have changed. Your original trial expiry still applies.
 
 When upgrading from preview.7 or earlier, also check your configuration.
 
@@ -79,34 +79,34 @@ When upgrading from preview.7 or earlier, also check your configuration.
 
 ### 1. Download and verify
 
-Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.15) includes local search models and the executable in a single [Linux archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.15/discern-v0.1.0-preview.15-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
+Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.16) includes local search models and the executable in a single [Linux archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.16/discern-v0.1.0-preview.16-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
 
 Run these commands in a new directory with Bash, curl and OpenSSL. The trial clock starts only when you accept the terms. For an isolated network, transfer the verified files through your approved IT process.
 
 ```bash
 (
   set -euo pipefail
-  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.15
-  for file in discern-v0.1.0-preview.15-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.15-public.pem; do
+  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.16
+  for file in discern-v0.1.0-preview.16-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.16-public.pem; do
     curl -fL --retry 2 "$url/$file" -o "$file"
   done
-  key=discern-v0.1.0-preview.15-public.pem
+  key=discern-v0.1.0-preview.16-public.pem
   fingerprint=$(openssl pkey -pubin -in "$key" -outform DER | sha256sum | cut -d' ' -f1)
-  test "$fingerprint" = "d445208db608935c3b0adf9c43c5414022d3a485ff1fa4dc508ebf493261d437"
+  test "$fingerprint" = "c1bb04380ce45fb99bb4dc70a7e66286e1041cab8efce25c1e4a649473675525"
   openssl dgst -sha256 -verify "$key" -signature SHA256SUMS.sig SHA256SUMS
   sha256sum --check SHA256SUMS
-  tar -xzf discern-v0.1.0-preview.15-linux-x64.tar.gz
+  tar -xzf discern-v0.1.0-preview.16-linux-x64.tar.gz
 )
 ```
 
-Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.15-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
+Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.16-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
 
 ### 2. Activate offline
 
 Use your regular Linux account. The following commands add the extracted directory to this terminal's PATH. Keep it in a permanent location if you will connect an editor.
 
 ```sh
-export PATH="$PWD/discern-v0.1.0-preview.15-linux-x64:$PATH"
+export PATH="$PWD/discern-v0.1.0-preview.16-linux-x64:$PATH"
 discern trial activate
 ```
 
@@ -132,6 +132,8 @@ The first command creates a minimal `discern.toml`, stores a separate key for th
 
 For Cline and other clients that support MCP over standard input and output, set the command to the absolute path of the supplied executable and pass `serve`, `--config` and the absolute path of the project's `discern.toml` as separate arguments.
 
+If the environment blocks local service connections, use `discern serve --read-only` for MCP. To refresh the index, close all readers and writers, run `discern index --standalone` in the project, then reconnect.
+
 Try asking your agent to **find the entry point for a feature, trace two callers and cite the source lines for each step**.
 
 ## VS Code companion
@@ -143,12 +145,12 @@ After [verifying the Linux download](#1-download-and-verify), run these commands
 ```bash
 (
   set -euo pipefail
-  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.15
+  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.16
   package=discern-companion-0.2.3.vsix
   for file in "$package" "$package.sig"; do
     curl -fL --retry 2 "$url/$file" -o "$file"
   done
-  openssl dgst -sha256 -verify discern-v0.1.0-preview.15-public.pem \
+  openssl dgst -sha256 -verify discern-v0.1.0-preview.16-public.pem \
     -signature "$package.sig" "$package"
 )
 ```
