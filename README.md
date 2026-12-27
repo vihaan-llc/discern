@@ -4,7 +4,7 @@
 
 Discern helps your agent find the implementation behind a feature, follow calls across languages and check what a change could affect. It works locally from your source checkout, without compiling the project or setting up a language server.
 
-[See an example](#follow-an-android-binder-call) · [Performance](#performance-on-android) · [Quick start](#quick-start) · [VS Code companion](#vs-code-companion) · [Evaluation and licensing](#evaluation-and-licensing)
+**[discern-mcp.com](https://discern-mcp.com/)** · [See an example](#follow-an-android-binder-call) · [Performance](#performance-on-android) · [Quick start](#quick-start) · [VS Code companion](#vs-code-companion) · [Evaluation and licensing](#evaluation-and-licensing)
 
 > **[Latest verified release](https://github.com/vihaan-llc/discern/tree/latest) · [Linux x86-64 download](https://discern-mcp.com/latest/linux-x64)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
 
@@ -21,6 +21,8 @@ An agent using Discern can follow this path in the Android Open Source Project (
 | C++ forwards the transaction | The implementation starts at `android_util_Binder.cpp:1542` and calls `target->transact` at line 1569. |
 
 The registration table tells you which C++ function Java enters. The next call depends on the runtime target. Discern labels possible dispatch paths separately so your agent can check them before drawing a conclusion.
+
+[Walk through the Binder trace from Java to C++](https://discern-mcp.com/guides/android-binder)
 
 ## What your agent can do
 
@@ -51,6 +53,15 @@ Graph results can be incomplete. For an audit, use full text search within the i
 We used a Ryzen AI 7 350 laptop with 12 logical CPUs and 11.7 GiB of RAM available to Linux under WSL. GNU time measured the fresh build with models already on disk. The job also used swap and temporary disk space. The graph covers supported files after ignore rules and a 2 MiB per-file limit. Results vary by hardware and checkout.
 
 With that index open, the median round trip for a symbol search was **5.33 ms** over a persistent MCP connection. We ran ten measured searches per name after warm-up for `ActivityThread`, `startProcessLocked`, `handleBindApplication`, `IApplicationThread` and `ZygoteConnection`. This measurement excludes startup, natural-language search and model response time.
+
+## Benchmarks and guides
+
+- [We indexed AOSP in 32 minutes on a laptop](https://discern-mcp.com/blog/local-aosp-code-search)
+- [Compare Discern with ripgrep, Codanna and Serena on AOSP](https://discern-mcp.com/guides/compare)
+- [Search by meaning when you don’t know the function name](https://discern-mcp.com/guides/semantic-code-search)
+- [Benchmark your coding agent with and without Discern](https://discern-mcp.com/guides/evaluation)
+
+[Browse all Discern guides](https://discern-mcp.com/guides)
 
 ## Quick start
 
