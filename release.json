@@ -1,32 +1,32 @@
 {
-  "tag_name": "v0.1.0-preview.14",
+  "tag_name": "v0.1.0-preview.15",
   "draft": false,
-  "published_at": "2026-12-26T23:39:07Z",
-  "body": "<!-- discern-linux-v1 v0.1.0-preview.14 c308fa11dc4aff8cfaf9e5d3f66f1b53f2b3361060098a2170c54ca37a5c8a63 90c4c12c300203f13972c2106325f290c6735f3bdaff84aad91d6ad83589d249 fJalB1tT0u7CXY17Ei3bjjrFFAxhs4Kixo4bN1ICf3JzT7Jt+3TmXvXIQhCZByVmQGdp7RiQrDoBxQ7XcysTMMolGtRuMn5AjuJxjZBJMBLxgXeWi4Sg3X+OzpiFl2QuUR0hQoGEa2pG/uKvV6xnVuJnX9T/Kl3HQOgFCY2AcPGad+36qsZB1gyEdqXdS0xrStYAcBGniwQP7Re5euNuWfukTeJhfkEanmnDdYf/v1LV9NBcoTM/+ehWmy16qha5rCb7T9g2gUU2cRwC+8988VzKmUOq4cywsmuDndwl8zGO/2ms8Eb6Pmg9KjATS7CZNzc9LymsiG7mu+nd/JGlsLkIE4w1Op5295gXJwPX1WtNVrfk+Y7rmwDs1++L4vqnWncHywZJYslGeCfeTVI1Y5S5GwgXNsVRWKlD7mPdNDBbosM/2x/BCC1n0R4cfRWjpB4vrJTlwXdKQ5XqSrlz/nxwWRe/LRR9aO57t0V1z7Q51oyBE7NLRcW9EhXaH4nJ -->",
+  "published_at": "2026-12-27T01:38:00Z",
+  "body": "<!-- discern-linux-v1 v0.1.0-preview.15 d445208db608935c3b0adf9c43c5414022d3a485ff1fa4dc508ebf493261d437 685b77e539402b03c0228ab4b44e52a85850eb94f46f07baecd599b2b6187297 AFXKMOnKvKrRJwetP7bdgUDnNjGflaTcz7LgScc6Pz6fYO3JvF+kz4orgxB3IFpn5cFsINApAI6ucLZhyGQ8P4j8jpvetVPGS269JAFAZe7Y75KyU8LIz1jSGbeNLjA7rpVaYVQHbLF86ryV1nLNJ9C2zL4B5O7xlZwVmskiL9Py/SmGcQxAF8Oy+JV/PM8lDlHbb4305jmdwQ/n7xvBPLKEWKLLsVjoaR0yt86mejb7Y+pk1CXZugZCBU2/VFzkwvEQOmeVKqBkWNAgMleqd40q/vX696SMufohsmX9QoxUCnvUTc6aaKdlb7IMDkIyvmziCYlIjtvFXYELsuLnw3rJ4GGXJ4KoLvEbql68EFhw5eqGvG8PgEuL6g91oxGtbEbjcG2POPtYnQFlRX8YNj0o0btzbRQWV6I/xBs47cemiGcFm+svcrCJchMkkaSuQcbZGvJytRuELy5Ic7OVGtAablQ2J8PTdxodI1g//XQPOLWPrFLZn5qV6Lo9D6LZ -->",
   "assets": [
     {
-      "name": "discern-v0.1.0-preview.14-linux-x64.tar.gz",
+      "name": "discern-v0.1.0-preview.15-linux-x64.tar.gz",
       "state": "uploaded",
-      "size": 199355346,
-      "digest": "sha256:90c4c12c300203f13972c2106325f290c6735f3bdaff84aad91d6ad83589d249"
+      "size": 199475410,
+      "digest": "sha256:685b77e539402b03c0228ab4b44e52a85850eb94f46f07baecd599b2b6187297"
     },
     {
-      "name": "discern-v0.1.0-preview.14-public.pem",
+      "name": "discern-v0.1.0-preview.15-public.pem",
       "state": "uploaded",
       "size": 625,
-      "digest": "sha256:305414b7a048942a364ff79b8954406fb7602d1d977331d92ecf82b5dd186ed7"
+      "digest": "sha256:c7a2ef3e782c9d7f055886d9cbd68c6c959ab0f8a51ccb9ec6ca6191430ecc9a"
     },
     {
       "name": "SHA256SUMS",
       "state": "uploaded",
       "size": 109,
-      "digest": "sha256:94f1c588f5d5300be002be5fca110edbe83751a42a55ac499c638220dcc452d3"
+      "digest": "sha256:571e5a285567e09f777d343bcaa5f348dad2f62fc1c4751a13826d88f5212c4c"
     },
     {
       "name": "SHA256SUMS.sig",
       "state": "uploaded",
       "size": 384,
-      "digest": "sha256:e80064ab9c10b9d3d10e13859119598c1a8fdde996e22b1508dc8638af25b2ca"
+      "digest": "sha256:3b9f0c75ee5aa652d0f7fbc9cd59702bbb4b8c2c4758d9abb577b3adc74fbd91"
     },
     {
       "name": "discern-companion-0.2.3.vsix",
@@ -38,7 +38,7 @@
       "name": "discern-companion-0.2.3.vsix.sig",
       "state": "uploaded",
       "size": 384,
-      "digest": "sha256:fd957053ab7e9fb42d2b4bd57d8e52e1d634070db71c8706abb8676424417df5"
+      "digest": "sha256:9b1986369472b6f2a2bea9c1c76a49330501de11d7564d4e4e6009541edaa9e7"
     }
   ]
 }
