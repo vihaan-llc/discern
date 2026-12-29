@@ -39,7 +39,7 @@ The registration table tells you which C++ function Java enters. The next call d
 | “How many manifests mention this permission?” | Matching line and file counts, with optional pages of source matches. |
 | “Update this method and check its callers again.” | Symbol-aware edits and incremental index refresh. Review the diff before accepting changes. |
 
-**New in preview.24** · Build smaller encrypted indexes, follow more C++ call chains, and check how a changed response field could affect clients of routes such as `/orders/:id`.
+**New in preview.25** · Trace inherited C++ calls and template helpers, check which clients read a removed Flask response field, and spend less time padding batches during semantic indexing.
 
 **Which definition did you mean?** When a short name matches independent definitions, `get_symbol` and the caller, callee, reference and impact views of `get_relations` show candidate IDs and locations. Retry with an ID as `symbol` or pass both `file` and `symbol`.
 
@@ -80,7 +80,7 @@ With that index open, the median round trip for a symbol search was **5.33 ms** 
 
 Use the [online installer](https://discern-mcp.com/#setup) for the latest verified preview. The commands below are pinned to the version shown so the archive, signature and verification key stay together.
 
-**Upgrading to preview.24?** Keep your project keys, index and license. Disconnect clients and run `discern service stop` from the project directory before replacing the executable. This preview can read indexes from the previous release. Run `discern index --full` once per project to get the smaller storage layout and updated code relationships. Allow space for the rebuild alongside the current index. If you need to roll back, keep a backup of your old index and its key. Older binaries cannot read the new semantic format. Reconnect clients after the rebuild. Your original trial expiry still applies.
+**Upgrading to preview.25?** Keep your project keys, index and license. Disconnect clients and run `discern service stop` from the project directory before replacing the executable. Indexes from the previous preview remain readable. Run `discern index --full` once to pick up the new C++ relationships in unchanged files. Allow room for the rebuild alongside the current index, then reconnect your clients. Your original trial expiry still applies.
 
 When upgrading from preview.7 or earlier, also check your configuration.
 
@@ -90,34 +90,34 @@ When upgrading from preview.7 or earlier, also check your configuration.
 
 ### 1. Download and verify
 
-Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.24) includes local search models and the executable in a single [Linux archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.24/discern-v0.1.0-preview.24-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
+Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.25) includes local search models and the executable in a single [Linux archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.25/discern-v0.1.0-preview.25-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
 
 Run these commands in a new directory with Bash, curl and OpenSSL. The trial clock starts only when you accept the terms. For an isolated network, transfer the verified files through your approved IT process.
 
 ```bash
 (
   set -euo pipefail
-  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.24
-  for file in discern-v0.1.0-preview.24-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.24-public.pem; do
+  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.25
+  for file in discern-v0.1.0-preview.25-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.25-public.pem; do
     curl -fL --retry 2 "$url/$file" -o "$file"
   done
-  key=discern-v0.1.0-preview.24-public.pem
+  key=discern-v0.1.0-preview.25-public.pem
   fingerprint=$(openssl pkey -pubin -in "$key" -outform DER | sha256sum | cut -d' ' -f1)
-  test "$fingerprint" = "8f9e645c4648b42c657021e279a8aa221f0cd6ace4279f42365653b48c05587f"
+  test "$fingerprint" = "9fd1b3533221d5bcf5fca3364b4cf7af0b72be90cc18ebf8e6988c9bc279745a"
   openssl dgst -sha256 -verify "$key" -signature SHA256SUMS.sig SHA256SUMS
   sha256sum --check SHA256SUMS
-  tar -xzf discern-v0.1.0-preview.24-linux-x64.tar.gz
+  tar -xzf discern-v0.1.0-preview.25-linux-x64.tar.gz
 )
 ```
 
-Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.24-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
+Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.25-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
 
 ### 2. Activate offline
 
 Use your regular Linux account. The following commands add the extracted directory to this terminal's PATH. Keep it in a permanent location if you will connect an editor.
 
 ```sh
-export PATH="$PWD/discern-v0.1.0-preview.24-linux-x64:$PATH"
+export PATH="$PWD/discern-v0.1.0-preview.25-linux-x64:$PATH"
 discern trial activate
 ```
 
@@ -156,12 +156,12 @@ After [verifying the Linux download](#1-download-and-verify), run these commands
 ```bash
 (
   set -euo pipefail
-  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.24
+  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.25
   package=discern-companion-0.2.3.vsix
   for file in "$package" "$package.sig"; do
     curl -fL --retry 2 "$url/$file" -o "$file"
   done
-  openssl dgst -sha256 -verify discern-v0.1.0-preview.24-public.pem \
+  openssl dgst -sha256 -verify discern-v0.1.0-preview.25-public.pem \
     -signature "$package.sig" "$package"
 )
 ```
