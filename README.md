@@ -39,7 +39,7 @@ The registration table tells you which C++ function Java enters. The next call d
 | “How many manifests mention this permission?” | Matching line and file counts, with optional pages of source matches. |
 | “Update this method and check its callers again.” | Symbol-aware edits and incremental index refresh. Review the diff before accepting changes. |
 
-**New in preview.26** · Trace C++ calls through containers and iterators, find Go callers through package-level variables and match typed Flask routes. Fresh indexes use less space for code and semantic search.
+**New in preview.27** · Review staged edits with suggested tests and file locations. See where a trace reaches an unresolved call. Find more Go and C++ callers and search for implementations using plain language.
 
 **Which definition did you mean?** When a short name matches independent definitions, `get_symbol` and the caller, callee, reference and impact views of `get_relations` show candidate IDs and locations. Retry with an ID as `symbol` or pass both `file` and `symbol`.
 
@@ -80,11 +80,9 @@ With that index open, the median round trip for a symbol search was **5.33 ms** 
 
 Use the [online installer](https://discern-mcp.com/#setup) for the latest verified preview. The commands below are pinned to the version shown so the archive, signature and verification key stay together.
 
-**Upgrading to preview.26?** Back up the current index and its matching key before updating. Disconnect clients and run `discern service stop` in the project directory. Upgrade every client that shares the index before allowing any writes. Your license and original trial expiry carry over.
+**Upgrading to preview.27?** Back up the current index and its matching key before updating. Disconnect clients and run `discern service stop` in the project directory. Upgrade every client that shares the index before allowing any writes. Your license and original trial expiry carry over.
 
-Discern can read indexes from the previous preview. **After a refresh, compaction or rebuild, older versions may no longer open the index.** To roll back, restore the backup and its matching key or rebuild from source using the older version.
-
-Run `discern index --full` once to apply the new compression across the project and pick up relationships in unchanged files. Allow space for the new index alongside the old one. Reconnect your clients after the build finishes.
+The semantic search changes work with an index built by the previous preview. Run `discern index --full` once to pick up new relationships in unchanged files. Allow space for the new index alongside the old one. Reconnect your clients after the build finishes. To roll back, restore your backup and matching key or rebuild with the earlier version.
 
 When upgrading from preview.7 or earlier, also check your configuration.
 
@@ -94,34 +92,34 @@ When upgrading from preview.7 or earlier, also check your configuration.
 
 ### 1. Download and verify
 
-Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.26) includes local search models and the executable in a single [Linux archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.26/discern-v0.1.0-preview.26-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
+Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.27) includes local search models and the executable in a single [Linux archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.27/discern-v0.1.0-preview.27-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
 
 Run these commands in a new directory with Bash, curl and OpenSSL. The trial clock starts only when you accept the terms. For an isolated network, transfer the verified files through your approved IT process.
 
 ```bash
 (
   set -euo pipefail
-  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.26
-  for file in discern-v0.1.0-preview.26-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.26-public.pem; do
+  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.27
+  for file in discern-v0.1.0-preview.27-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.27-public.pem; do
     curl -fL --retry 2 "$url/$file" -o "$file"
   done
-  key=discern-v0.1.0-preview.26-public.pem
+  key=discern-v0.1.0-preview.27-public.pem
   fingerprint=$(openssl pkey -pubin -in "$key" -outform DER | sha256sum | cut -d' ' -f1)
-  test "$fingerprint" = "005767cecc6fdd4c1780a749e4d7e625319edb854626367890e8dd5b05bb0f49"
+  test "$fingerprint" = "d572f1c8c610e43a52e6565c5dd949fbe2e248940a7292c62a6daad5f36212ce"
   openssl dgst -sha256 -verify "$key" -signature SHA256SUMS.sig SHA256SUMS
   sha256sum --check SHA256SUMS
-  tar -xzf discern-v0.1.0-preview.26-linux-x64.tar.gz
+  tar -xzf discern-v0.1.0-preview.27-linux-x64.tar.gz
 )
 ```
 
-Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.26-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
+Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.27-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
 
 ### 2. Activate offline
 
 Use your regular Linux account. The following commands add the extracted directory to this terminal's PATH. Keep it in a permanent location if you will connect an editor.
 
 ```sh
-export PATH="$PWD/discern-v0.1.0-preview.26-linux-x64:$PATH"
+export PATH="$PWD/discern-v0.1.0-preview.27-linux-x64:$PATH"
 discern trial activate
 ```
 
@@ -160,12 +158,12 @@ After [verifying the Linux download](#1-download-and-verify), run these commands
 ```bash
 (
   set -euo pipefail
-  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.26
+  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.27
   package=discern-companion-0.2.3.vsix
   for file in "$package" "$package.sig"; do
     curl -fL --retry 2 "$url/$file" -o "$file"
   done
-  openssl dgst -sha256 -verify discern-v0.1.0-preview.26-public.pem \
+  openssl dgst -sha256 -verify discern-v0.1.0-preview.27-public.pem \
     -signature "$package.sig" "$package"
 )
 ```
