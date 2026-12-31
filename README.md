@@ -39,7 +39,7 @@ The registration table tells you which C++ function Java enters. The next call d
 | “How many manifests mention this permission?” | Matching line and file counts, with optional pages of source matches. |
 | “Update this method and check its callers again.” | Symbol-aware edits and incremental index refresh. Review the diff before accepting changes. |
 
-**New in preview.30** · Installed Enterprise subscription seats have seven days to deploy offline renewals. License requests now include portal instructions. Existing licenses, the seven-day trial and project indexes carry over.
+**New in preview.31** · Individual and Enterprise subscription seats have seven days to install a paid renewal offline. A signed release record is available for [offline verification](#offline-verification). Existing indexes and trial dates carry over.
 
 When reviewing a C or C++ call, use `edge_kinds=native_hints` in the callers or callees view to inspect inferred calls separately. Use `edge_kinds=direct_calls` to exclude those hints. In MCP, pass `"cpp_flags":"-DDEBUG -UFAST_PATH"` to filter supported conditional branches. Unknown conditions can still appear in the results. Verify the active configuration before editing.
 
@@ -82,7 +82,7 @@ With that index open, the median round trip for a symbol search was **5.33 ms** 
 
 Use the [online installer](https://discern-mcp.com/#setup) for the latest verified preview. The commands below are pinned to the version shown so the archive, signature and verification key stay together.
 
-**Upgrading to preview.30?** Back up the current index and its matching key before updating. Disconnect clients and run `discern service stop` in the project directory. Upgrade every client that shares the index before allowing any writes. Your license and original trial expiry carry over.
+**Upgrading to preview.31?** Back up the current index and its matching key before updating. Disconnect clients and run `discern service stop` in the project directory. Upgrade every client that shares the index before allowing any writes. Your license and original trial expiry carry over.
 
 If you already use the preceding preview, reconnect your clients after upgrading. This licensing update requires no index rebuild.
 
@@ -94,36 +94,50 @@ When upgrading from preview.7 or earlier, also check your configuration.
 
 ### 1. Download and verify
 
-The archive key changes with each release. The long-term publication key authenticates the version, that archive key and the Linux archive digest together. Check the long-term fingerprint on the [security page](https://discern-mcp.com/security). From a reviewed checkout of this documentation, run `bash verify-release.sh v0.1.0-preview.30 /path/to/downloads` with the archive, public PEM, SHA256SUMS and SHA256SUMS.sig in one directory. The [verification script](verify-release.sh) reads the signed release record from GitHub. Stop on any mismatch.
+The release key signs the checksum file. The long-term publication key signs a record that binds the version, the release key fingerprint and the Linux archive digest. Check the publication key fingerprint against a trusted copy from the [security page](https://discern-mcp.com/security#trust).
 
-Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.30) includes local search models and the executable in a single [Linux archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.30/discern-v0.1.0-preview.30-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
+#### Offline verification
+
+1. Obtain [verify-release.sh](verify-release.sh) and [keys/site-v1-public.pem](keys/site-v1-public.pem) through a trusted channel, preserving the directory structure. Review the script and its pinned publication key fingerprint before relying on it.
+2. Transfer the Linux archive, release public PEM, SHA256SUMS, SHA256SUMS.sig and [signed release record](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.31/discern-v0.1.0-preview.31-linux-x64.record) into one directory. Use the same version for all five files.
+3. On the isolated machine, run this command from the documentation directory with Bash, OpenSSL and GNU core utilities.
+
+```sh
+bash verify-release.sh --offline v0.1.0-preview.31 /path/to/downloads
+```
+
+Continue only on exit code 0. Code 1 means verification failed. Code 3 means verification was incomplete, for example because an input is missing or the GitHub lookup was blocked. Without `--offline`, the script uses the local record first and contacts the GitHub API only when the record is absent. It never replaces a rejected local record with an online one. Check your intended version separately, since older signed releases remain valid.
+
+#### Connected download
+
+Use **Linux x86-64 with glibc 2.39 or newer**. We tested this preview on Ubuntu 24.04 under WSL. The [release](https://github.com/vihaan-llc/discern/releases/tag/v0.1.0-preview.31) includes local search models and the executable in a single [Linux archive](https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.31/discern-v0.1.0-preview.31-linux-x64.tar.gz). The GitHub-generated source archives contain documentation only.
 
 Run these commands in a new directory with Bash, curl and OpenSSL. The trial clock starts only when you accept the terms. For an isolated network, transfer the verified files through your approved IT process.
 
 ```bash
 (
   set -euo pipefail
-  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.30
-  for file in discern-v0.1.0-preview.30-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.30-public.pem; do
+  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.31
+  for file in discern-v0.1.0-preview.31-linux-x64.tar.gz SHA256SUMS SHA256SUMS.sig discern-v0.1.0-preview.31-public.pem discern-v0.1.0-preview.31-linux-x64.record; do
     curl -fL --retry 2 "$url/$file" -o "$file"
   done
-  key=discern-v0.1.0-preview.30-public.pem
+  key=discern-v0.1.0-preview.31-public.pem
   fingerprint=$(openssl pkey -pubin -in "$key" -outform DER | sha256sum | cut -d' ' -f1)
-  test "$fingerprint" = "354c0994e6caff859bdd97e91a01918296eb0923203c52639c6c637d6e3c095e"
+  test "$fingerprint" = "38f26fcdf3fbaa7a23690d27252209e40656292e08f58d5103e6a9fcf60f3817"
   openssl dgst -sha256 -verify "$key" -signature SHA256SUMS.sig SHA256SUMS
   sha256sum --check SHA256SUMS
-  tar -xzf discern-v0.1.0-preview.30-linux-x64.tar.gz
+  tar -xzf discern-v0.1.0-preview.31-linux-x64.tar.gz
 )
 ```
 
-Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.30-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
+Continue only if you see `Verified OK` and the archive reports `OK`. The [public verification key](keys/discern-v0.1.0-preview.31-public.pem) is specific to this release. Its SHA-256 fingerprint is also on [Vihaan LLC’s profile](https://github.com/vihaan-llc). An independent copy of the fingerprint offers additional assurance.
 
 ### 2. Activate offline
 
 Use your regular Linux account. The following commands add the extracted directory to this terminal's PATH. Keep it in a permanent location if you will connect an editor.
 
 ```sh
-export PATH="$PWD/discern-v0.1.0-preview.30-linux-x64:$PATH"
+export PATH="$PWD/discern-v0.1.0-preview.31-linux-x64:$PATH"
 discern trial activate
 ```
 
@@ -162,12 +176,12 @@ After [verifying the Linux download](#1-download-and-verify), run these commands
 ```bash
 (
   set -euo pipefail
-  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.30
+  url=https://github.com/vihaan-llc/discern/releases/download/v0.1.0-preview.31
   package=discern-companion-0.2.3.vsix
   for file in "$package" "$package.sig"; do
     curl -fL --retry 2 "$url/$file" -o "$file"
   done
-  openssl dgst -sha256 -verify discern-v0.1.0-preview.30-public.pem \
+  openssl dgst -sha256 -verify discern-v0.1.0-preview.31-public.pem \
     -signature "$package.sig" "$package"
 )
 ```
@@ -200,7 +214,7 @@ Subscription files require preview.29 or later. Each seat covers one installatio
 
 Enterprise administrators can download all assigned seats in one ZIP when every file is ready. Keep the archive private. Match each seat to your deployment records with the installation suffix in `manifest.json`. Deliver only the matching file to each user. For scripted deployment under that user’s account, run `discern license install "$seat_file" && discern license status` and check the new dates.
 
-Install a replacement file after each paid renewal. Your index and keys stay in place. Starting with preview.30, an installed Enterprise subscription seat continues offline for seven days after the paid term ends, including after cancellation or a failed payment. Status shows both dates. Installing an expired file is rejected. Individual, evaluation and manually issued licenses keep their original deadlines.
+Install a replacement file after each paid renewal. Your index and keys stay in place. Installed Individual (preview.31+) and Enterprise (preview.30+) subscription seats continue offline for seven days after the paid term ends, including after cancellation or a failed payment. Check both dates with `discern license status`. The window is fixed to the signed paid-through date. Expired files cannot be installed. Evaluation and manually issued licenses keep their original deadlines.
 
 ## Contact and commercial licensing
 
