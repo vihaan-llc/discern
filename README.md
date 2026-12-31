@@ -6,7 +6,7 @@ Discern helps your agent find the implementation behind a feature, follow calls 
 
 **[discern-mcp.com](https://discern-mcp.com/)** · [See an example](#follow-an-android-binder-call) · [Performance](#performance-on-android) · [Quick start](#quick-start) · [VS Code companion](#vs-code-companion) · [Evaluation and licensing](#evaluation-and-licensing)
 
-> **[Latest verified release](https://github.com/vihaan-llc/discern/tree/latest) · [Linux x86-64 download](https://discern-mcp.com/latest/linux-x64)** · **[Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
+> **[Latest verified release](https://github.com/vihaan-llc/discern/tree/latest) · [Linux x86-64 download](https://discern-mcp.com/latest/linux-x64)** · **[Support](https://discern-mcp.com/support) · [Contact Sales](mailto:sales@discern-mcp.com)** · Free for seven days from activation. No email, registration or payment required. [Evaluation terms](EULA.md)
 
 ## Follow an Android Binder call
 
@@ -206,7 +206,9 @@ Install a replacement file after each paid renewal. Your index and keys stay in 
 
 [Pricing](https://discern-mcp.com/pricing) · [Subscription terms](https://discern-mcp.com/terms) · [Privacy](https://discern-mcp.com/privacy) · [Refunds](https://discern-mcp.com/refunds)
 
-For private customer support, invoices or purchase order inquiries, contact [sales@discern-mcp.com](mailto:sales@discern-mcp.com). We aim to reply within two business days. This is a target, with no guaranteed response time.
+For [private support](https://discern-mcp.com/support), email [support@discern-mcp.com](mailto:support@discern-mcp.com). We aim to reply within two business days. This is a target, with no guaranteed response time.
+
+For sales, invoices or purchase order inquiries, email [sales@discern-mcp.com](mailto:sales@discern-mcp.com).
 
 [GitHub issues](https://github.com/vihaan-llc/discern/issues) are public. Keep code, installation requests, licenses, credentials and sensitive logs private.
 
